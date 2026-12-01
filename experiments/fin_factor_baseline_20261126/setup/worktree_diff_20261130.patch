@@ -1,0 +1,15 @@
+diff --git a/rdagent/scenarios/qlib/developer/factor_runner.py b/rdagent/scenarios/qlib/developer/factor_runner.py
+index a54508e..3249db0 100644
+--- a/rdagent/scenarios/qlib/developer/factor_runner.py
++++ b/rdagent/scenarios/qlib/developer/factor_runner.py
+@@ -7,7 +7,9 @@ from pandarallel import pandarallel
+ from rdagent.core.conf import RD_AGENT_SETTINGS
+ from rdagent.core.utils import cache_with_pickle
+ 
+-pandarallel.initialize(verbose=1)
++# nb_workers pinned (2026-11-29): the default is one forked worker per CPU core; on 20 cores each fork holds
++# a copy of the SOTA+new factor frames and the run was OOM-killed. Worker count does not change the computed values.
++pandarallel.initialize(nb_workers=4, verbose=1)
+ 
+ from rdagent.app.qlib_rd_loop.conf import FactorBasePropSetting
+ from rdagent.components.runner import CachedRunner
