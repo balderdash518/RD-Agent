@@ -1,0 +1,1 @@
+Run 7 part 1: stopped 2026-11-30 02:03 when C: filled up (WSL down) while running loop 26. Resumed from checkpoint log/2026-11-29_09-14-09-027535 on 2026-11-30.

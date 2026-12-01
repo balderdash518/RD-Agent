@@ -1,0 +1,1 @@
+part1: started 2026-11-26 15:38:43, OOM 16:02:56 (factor PV_CORR20_Z, loop 12 running), resumed from log/2026-11-26_07-38-43-928263 with per-factor 16GB cap
